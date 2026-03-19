@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derinin Malikanesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FFFAF3;--bg-dark:#1B1533;--bg-card:#FFFFFF;
+  --gold:#D4A853;--gold-light:#FDF3DC;--gold-glow:rgba(212,168,83,.3);
+  --burgundy:#8B2252;--burgundy-light:#F8E4EE;
+  --turkce:#E05A5A;--turkce-light:#FFE8E8;--turkce-glow:rgba(224,90,90,.15);
+  --ing:#3BAFA6;--ing-light:#E0FAF7;--ing-glow:rgba(59,175,166,.15);
+  --purple:#9B72CF;--purple-light:#F0E8FF;
+  --green:#4CAF7D;--green-light:#E3F9ED;
+  --yellow:#F0B429;--orange:#FB923C;--pink:#E8729A;--blue:#5B9FD6;
+  --text:#2D2235;--text-light:#6B5F7A;--text-muted:#9B90AB;
+  --white:#FFFFFF;
+  --shadow:0 4px 24px rgba(45,34,53,.08);
+  --shadow-lg:0 12px 48px rgba(45,34,53,.12);
+  --r:16px;--r-sm:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ===== HOME SCREEN ===== */
+#home-screen{min-height:100vh;}
+
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;background:var(--white);
+  border-bottom:1px solid rgba(45,34,53,.06);
+  position:sticky;top:0;z-index:50;
+}
+.top-bar .logo{font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;color:var(--text);}
+.top-bar .logo span{background:linear-gradient(135deg,var(--gold),var(--burgundy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.xp-display{display:flex;align-items:center;gap:12px;}
+.xp-box{display:flex;align-items:center;gap:6px;padding:6px 14px;background:var(--gold-light);border-radius:20px;font-size:.85rem;font-weight:800;color:var(--gold);}
+.streak-box{display:flex;align-items:center;gap:5px;padding:6px 14px;background:var(--turkce-light);border-radius:20px;font-size:.85rem;font-weight:800;color:var(--turkce);}
+.level-box{display:flex;align-items:center;gap:5px;padding:6px 14px;background:var(--purple-light);border-radius:20px;font-size:.85rem;font-weight:800;color:var(--purple);}
+
+.home-hero{
+  text-align:center;padding:48px 24px 32px;
+  background:linear-gradient(180deg,rgba(212,168,83,.06) 0%,transparent 100%);
+}
+.home-hero h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:4px;}
+.home-hero h1 span{background:linear-gradient(135deg,var(--gold),var(--burgundy));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.home-hero .sub{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--burgundy);opacity:.6;margin-bottom:8px;}
+.home-hero p{color:var(--text-light);font-size:.95rem;max-width:480px;margin:0 auto;}
+
+.floor-section{padding:20px 24px 12px;max-width:800px;margin:0 auto;}
+.floor-title{
+  font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;
+  display:flex;align-items:center;gap:8px;margin-bottom:14px;
+  padding-bottom:8px;border-bottom:2px solid rgba(45,34,53,.06);
+}
+.floor-title .floor-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:white;}
+.floor-title .floor-icon.t-icon{background:var(--turkce);}
+.floor-title .floor-icon.i-icon{background:var(--ing);}
+
+.room-list{display:flex;flex-direction:column;gap:10px;padding-bottom:16px;}
+
+.room-card{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;background:var(--white);
+  border-radius:var(--r);box-shadow:var(--shadow);
+  cursor:pointer;transition:all .25s ease;
+  border:2px solid transparent;position:relative;overflow:hidden;
+}
+.room-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.room-card.locked{opacity:.5;cursor:not-allowed;filter:grayscale(.3);}
+.room-card.locked:hover{transform:none;box-shadow:var(--shadow);}
+.room-card.completed{border-color:var(--green);}
+.room-card .room-num{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800;
+  color:white;flex-shrink:0;
+}
+.room-card.turkce-room .room-num{background:linear-gradient(135deg,var(--turkce),var(--pink));}
+.room-card.ingilizce-room .room-num{background:linear-gradient(135deg,var(--ing),var(--blue));}
+.room-card.completed .room-num{background:var(--green)!important;}
+.room-card .room-info{flex:1;}
+.room-card .room-info h3{font-size:.95rem;font-weight:700;margin-bottom:2px;}
+.room-card .room-info .room-sub{font-size:.78rem;color:var(--text-muted);font-weight:600;}
+.room-card .room-progress{display:flex;align-items:center;gap:8px;}
+.room-card .room-progress .mini-bar{width:60px;height:5px;background:#E8E5F0;border-radius:10px;overflow:hidden;}
+.room-card .room-progress .mini-bar-fill{height:100%;border-radius:10px;transition:width .4s;}
+.turkce-room .mini-bar-fill{background:var(--turkce);}
+.ingilizce-room .mini-bar-fill{background:var(--ing);}
+.completed .mini-bar-fill{background:var(--green)!important;}
+.room-card .room-progress .pct{font-size:.75rem;font-weight:800;color:var(--text-muted);min-width:32px;text-align:right;}
+.room-card .lock-icon{font-size:1.2rem;color:var(--text-muted);}
+.room-card .check-icon{font-size:1.2rem;color:var(--green);}
+
+/* ===== LESSON SCREEN ===== */
+#lesson-screen{display:none;min-height:100vh;background:var(--bg);}
+
+.lesson-top{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 20px;background:var(--white);
+  border-bottom:1px solid rgba(45,34,53,.06);
+  position:sticky;top:0;z-index:50;
+}
+.lesson-back{
+  width:36px;height:36px;border-radius:50%;border:none;
+  background:var(--bg);color:var(--text);font-size:18px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;
+}
+.lesson-back:hover{background:var(--text);color:white;}
+.lesson-top .step-dots{display:flex;gap:4px;flex:1;justify-content:center;}
+.step-dot{
+  height:6px;border-radius:10px;background:#E8E5F0;
+  transition:all .4s ease;flex:1;max-width:40px;
+}
+.step-dot.active{background:var(--gold);box-shadow:0 0 8px var(--gold-glow);}
+.step-dot.done{background:var(--green);}
+.lesson-top .xp-mini{font-size:.8rem;font-weight:800;color:var(--gold);white-space:nowrap;}
+
+.lesson-body{max-width:640px;margin:0 auto;padding:28px 20px 100px;}
+
+/* Step content */
+.step-container{animation:stepIn .4s ease;}
+@keyframes stepIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+.step-tag{
+  display:inline-flex;padding:4px 12px;border-radius:6px;
+  font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:14px;
+}
+.step-tag.teach{background:var(--gold-light);color:var(--gold);}
+.step-tag.practice{background:var(--purple-light);color:var(--purple);}
+.step-tag.challenge{background:var(--turkce-light);color:var(--turkce);}
+
+.step-title{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;margin-bottom:16px;line-height:1.3;}
+
+.teach-content{font-size:.95rem;line-height:1.85;color:var(--text);margin-bottom:20px;}
+.teach-content p{margin-bottom:12px;}
+.teach-content strong{color:var(--burgundy);}
+.teach-content .keyword{
+  display:inline;padding:1px 6px;border-radius:4px;
+  background:var(--gold-light);color:var(--gold);font-weight:800;
+  font-size:.88rem;
+}
+.teach-content .ing-keyword{
+  display:inline;padding:1px 6px;border-radius:4px;
+  background:var(--ing-light);color:var(--ing);font-weight:800;font-size:.88rem;
+}
+
+.example-card{
+  background:var(--white);border-radius:var(--r);
+  padding:16px 18px;margin:14px 0;
+  border:1px solid rgba(45,34,53,.06);
+  box-shadow:0 2px 8px rgba(45,34,53,.04);
+}
+.example-card.highlight{border-left:4px solid var(--gold);background:var(--gold-light);}
+.example-card.ing-hl{border-left:4px solid var(--ing);background:var(--ing-light);}
+.example-card.tip{border-left:4px solid var(--yellow);background:#FFFBEB;}
+.example-card .ex-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:6px;}
+.example-card .ex-sentence{font-size:.93rem;line-height:1.7;color:var(--text);padding:6px 0;}
+.example-card .ex-sentence em{color:var(--text-light);font-style:normal;}
+.example-card .ex-sentence b{color:var(--burgundy);}
+.example-card ul{padding-left:16px;margin:4px 0;}
+.example-card li{font-size:.9rem;line-height:1.7;margin-bottom:4px;}
+
+/* Exercise area */
+.exercise-area{
+  margin-top:24px;padding:24px;
+  background:var(--white);border-radius:var(--r);
+  border:2px dashed rgba(155,114,207,.25);
+  box-shadow:var(--shadow);
+}
+.exercise-area .ex-header{
+  display:flex;align-items:center;gap:8px;margin-bottom:14px;
+}
+.exercise-area .ex-icon{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--purple-light);color:var(--purple);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;flex-shrink:0;
+}
+.exercise-area .ex-header h4{font-size:.9rem;font-weight:700;color:var(--purple);}
+.exercise-area .ex-question{font-size:.93rem;line-height:1.7;color:var(--text);margin-bottom:14px;}
+.exercise-area .ex-hint{font-size:.8rem;color:var(--text-muted);margin-bottom:10px;font-style:italic;}
+
+.exercise-area textarea{
+  width:100%;min-height:80px;border:2px solid #E8E5F0;border-radius:var(--r-sm);
+  padding:12px 14px;font-family:'Nunito',sans-serif;font-size:.9rem;
+  resize:vertical;color:var(--text);transition:border-color .2s;background:var(--bg);
+}
+.exercise-area textarea:focus{outline:none;border-color:var(--purple);}
+.exercise-area textarea::placeholder{color:var(--text-muted);}
+
+.check-btn{
+  margin-top:12px;padding:14px 0;width:100%;border:none;border-radius:var(--r-sm);
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;
+  cursor:pointer;transition:all .2s;
+  background:var(--purple);color:white;
+  box-shadow:0 4px 12px rgba(155,114,207,.3);
+}
+.check-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(155,114,207,.4);}
+.check-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+/* Feedback */
+.feedback-area{display:none;margin-top:14px;animation:stepIn .3s ease;}
+.feedback-area.show{display:block;}
+.feedback-box{
+  padding:16px 18px;border-radius:var(--r-sm);
+  font-size:.9rem;line-height:1.7;
+}
+.feedback-box.correct{background:var(--green-light);border:1px solid rgba(76,175,125,.2);color:#1B7A4A;}
+.feedback-box.neutral{background:var(--purple-light);border:1px solid rgba(155,114,207,.2);color:var(--purple);}
+.feedback-box .fb-title{font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.feedback-box .fb-body{font-weight:600;}
+
+.xp-earned{
+  display:none;align-items:center;justify-content:center;gap:6px;
+  margin-top:10px;font-size:.9rem;font-weight:800;color:var(--gold);
+  animation:xpPop .5s ease;
+}
+.xp-earned.show{display:flex;}
+@keyframes xpPop{0%{opacity:0;transform:scale(.5);}50%{transform:scale(1.2);}100%{opacity:1;transform:scale(1);}}
+
+.continue-btn{
+  display:none;margin-top:16px;padding:16px 0;width:100%;
+  border:none;border-radius:var(--r-sm);
+  font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:800;
+  cursor:pointer;background:var(--green);color:white;
+  box-shadow:0 4px 12px rgba(76,175,125,.3);transition:all .2s;
+}
+.continue-btn.show{display:block;animation:stepIn .3s ease;}
+.continue-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(76,175,125,.4);}
+
+/* Room complete celebration */
+.celebration-overlay{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(27,21,51,.85);backdrop-filter:blur(10px);
+  z-index:1000;align-items:center;justify-content:center;flex-direction:column;
+}
+.celebration-overlay.show{display:flex;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.celeb-card{
+  background:var(--white);border-radius:24px;padding:40px 36px;
+  text-align:center;max-width:400px;width:90%;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  animation:celebPop .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes celebPop{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.celeb-card .celeb-stars{font-size:2.5rem;margin-bottom:12px;}
+.celeb-card h2{font-family:'Baloo 2',cursive;font-size:1.6rem;margin-bottom:4px;}
+.celeb-card .celeb-sub{color:var(--text-light);font-size:.9rem;margin-bottom:6px;}
+.celeb-card .celeb-xp{font-family:'Baloo 2',cursive;font-size:1.8rem;color:var(--gold);margin-bottom:16px;}
+.celeb-card .celeb-btn{
+  padding:14px 40px;border:none;border-radius:var(--r-sm);
+  font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;
+  cursor:pointer;background:var(--green);color:white;transition:all .2s;
+}
+.celeb-card .celeb-btn:hover{transform:translateY(-2px);}
+
+/* Confetti */
+.confetti-container{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:1001;overflow:hidden;}
+.confetti-piece{position:absolute;width:10px;height:10px;top:-20px;animation:confettiFall 3s ease-in forwards;}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* Responsive */
+@media(max-width:600px){
+  .top-bar{padding:12px 16px;}
+  .xp-display{gap:6px;}
+  .xp-box,.streak-box,.level-box{padding:4px 10px;font-size:.75rem;}
+  .home-hero{padding:32px 16px 20px;}
+  .home-hero h1{font-size:1.7rem;}
+  .floor-section{padding:14px 16px 8px;}
+  .room-card{padding:12px 14px;gap:10px;}
+  .lesson-body{padding:20px 16px 80px;}
+  .step-title{font-size:1.25rem;}
+}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#D4D2DF;border-radius:10px;}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<div id="home-screen">
+  <div class="top-bar">
+    <div class="logo">&#127968; <span>Derinin Malikanesi</span></div>
+    <div class="xp-display">
+      <div class="xp-box" id="xp-display">&#11088; <span id="xp-num">0</span> XP</div>
+      <div class="streak-box" id="streak-display">&#128293; <span id="streak-num">0</span></div>
+      <div class="level-box" id="level-display">&#9733; Lvl <span id="level-num">1</span></div>
+    </div>
+  </div>
+
+  <div class="home-hero">
+    <h1>Hos Geldin <span>Derin!</span></h1>
+    <div class="sub">&#127968; Bilginin kapilari sana acik</div>
+    <p>Her odaya gir, adim adim ogren, alistirmalarla pekistir. Hazirsan basla!</p>
+  </div>
+
+  <div class="floor-section">
+    <div class="floor-title"><div class="floor-icon t-icon">&#128214;</div> Turkce Kati</div>
+    <div class="room-list" id="turkce-rooms"></div>
+  </div>
+  <div class="floor-section">
+    <div class="floor-title"><div class="floor-icon i-icon">&#127760;</div> Ingilizce Kati</div>
+    <div class="room-list" id="ingilizce-rooms"></div>
+  </div>
+</div>
+
+<!-- ===== LESSON ===== -->
+<div id="lesson-screen">
+  <div class="lesson-top">
+    <button class="lesson-back" onclick="goHome()">&#8592;</button>
+    <div class="step-dots" id="step-dots"></div>
+    <div class="xp-mini" id="lesson-xp">&#11088; 0</div>
+  </div>
+  <div class="lesson-body" id="lesson-body"></div>
+</div>
+
+<!-- ===== CELEBRATION ===== -->
+<div class="celebration-overlay" id="celebration">
+  <div class="celeb-card">
+    <div class="celeb-stars">&#11088;&#11088;&#11088;</div>
+    <h2 id="celeb-title">Odayi Tamamladin!</h2>
+    <p class="celeb-sub" id="celeb-sub"></p>
+    <div class="celeb-xp" id="celeb-xp">+50 XP</div>
+    <button class="celeb-btn" onclick="closeCeleb()">Devam Et</button>
+  </div>
+</div>
+
+<script>
+// ======== PROGRESS & GAMIFICATION ========
+let state = JSON.parse(localStorage.getItem('derin_state')||'{}');
+if(!state.xp) state = {xp:0,streak:0,level:1,completedRooms:{},roomProgress:{},lastDate:null};
+
+function save(){localStorage.setItem('derin_state',JSON.stringify(state));}
+function addXP(n){
+  state.xp+=n;
+  state.level=Math.floor(state.xp/200)+1;
+  save();updateTopBar();
+}
+function checkStreak(){
+  const today=new Date().toDateString();
+  if(state.lastDate!==today){
+    const y=new Date();y.setDate(y.getDate()-1);
+    if(state.lastDate===y.toDateString())state.streak++;
+    else state.streak=1;
+    state.lastDate=today;save();
+  }
+}
+function updateTopBar(){
+  document.getElementById('xp-num').textContent=state.xp;
+  document.getElementById('streak-num').textContent=state.streak;
+  document.getElementById('level-num').textContent=state.level;
+  if(document.getElementById('lesson-xp'))document.getElementById('lesson-xp').textContent='⭐ '+state.xp;
+}
+
+// ======== LESSON DATA ========
+const lessons = [
+  // ===== TURKCE =====
+  {id:'t1',floor:'turkce',title:'Zamirler',sub:'Isimlerin yerine gecen sozcukler',steps:[
+    {tag:'teach',title:'Zamir Nedir?',content:`
+      <p>Dusun ki arkadasin <strong>Ali</strong> hakkinda konusuyorsun:</p>
+      <p><em>"Ali okula gitti. Ali cok mutluydu. Ali arkadaslariyla oyun oynadi."</em></p>
+      <p>Garip degil mi? Surekli "Ali Ali Ali" demek! Iste tam burada <span class="keyword">zamirler</span> devreye giriyor.</p>
+      <p><em>"Ali okula gitti. <strong>O</strong> cok mutluydu. <strong>O</strong> arkadaslariyla oyun oynadi."</em></p>
+      <p>Iste <strong>"O"</strong> sozcugu bir zamirdir. Isimlerin yerine gecen sozcuklere <span class="keyword">zamir</span> denir.</p>
+    `,exercise:{q:'Asagidaki cumlede gereksiz tekrari zamir kullanarak duzelt:\n"Ayse markete gitti. Ayse sut aldi. Ayse eve dondu."',hint:'Hangi sozcuk tekrarlaniyor? Yerine ne koyabilirsin?',answer:'"Ayse markete gitti. O sut aldi. O eve dondu." — "Ayse" yerine "O" zamirini kullanarak tekrari onledik.'}},
+    {tag:'teach',title:'Kisi Zamirleri',content:`
+      <p>Turkce'de <strong>6 kisi zamiri</strong> vardir. Bunlar kisilerin yerine gecer:</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Tekil</div>
+        <div class="ex-sentence"><b>Ben</b> → 1. kisi (kendim) — <em>"Ben yarin gelecegim."</em></div>
+        <div class="ex-sentence"><b>Sen</b> → 2. kisi (karsimdaki) — <em>"Sen cok iyi calisiyorsun."</em></div>
+        <div class="ex-sentence"><b>O</b> → 3. kisi (baskasi) — <em>"O dun gelmedi."</em></div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Cogul</div>
+        <div class="ex-sentence"><b>Biz</b> → 1. cogul — <em>"Biz bu yaz tatile gidecegiz."</em></div>
+        <div class="ex-sentence"><b>Siz</b> → 2. cogul — <em>"Siz de bize katilir misiniz?"</em></div>
+        <div class="ex-sentence"><b>Onlar</b> → 3. cogul — <em>"Onlar cok eglendi."</em></div>
+      </div>
+    `,exercise:{q:'Bu cumlelerdeki boslugu dogru kisi zamiriyle doldur:\n1) "_____ en iyi arkadasimsin." (karsimdaki kisi)\n2) "_____ yarin piknik yapacagiz." (ben + arkadaslarim)\n3) "_____ bu konuyu cok iyi biliyor." (bir kiz)',hint:'1. kisi = ben, 2. kisi = sen, 3. kisi = o...',answer:'1) "Sen en iyi arkadasimsin." (2. tekil kisi)\n2) "Biz yarin piknik yapacagiz." (1. cogul kisi)\n3) "O bu konuyu cok iyi biliyor." (3. tekil kisi)'}},
+    {tag:'teach',title:'Isaret Zamirleri',content:`
+      <p>Bazen birine bir seyi gostererek anlatirsin: <em>"Bunu ver"</em>, <em>"Sunu al"</em>. Iste bunlar <span class="keyword">isaret zamirleri</span>dir.</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Isaret Zamirleri</div>
+        <div class="ex-sentence"><b>Bu</b> (yakin) → <em>"<b>Bu</b> benim kitabim."</em></div>
+        <div class="ex-sentence"><b>Su</b> (biraz uzak) → <em>"<b>Su</b> masadaki kalemi verir misin?"</em></div>
+        <div class="ex-sentence"><b>O</b> (uzak) → <em>"<b>O</b> dagdaki ev cok guzel."</em></div>
+        <div class="ex-sentence"><b>Bunlar, Sunlar, Onlar</b> (cogul) → <em>"<b>Bunlar</b> sana ait."</em></div>
+      </div>
+      <div class="example-card tip">
+        <div class="ex-label">&#128161; Dikkat!</div>
+        <div class="ex-sentence">"O" sozcugu hem kisi zamiri hem isaret zamiri olabilir!<br><b>Kisi:</b> "O (Ali) dun gelmedi." → bir insanin yerine<br><b>Isaret:</b> "O (elbise) cok guzel." → bir nesneyi gosteriyor</div>
+      </div>
+    `,exercise:{q:'"O cok guzel sarkı söylüyor." ve "O masadaki bardak kirli." cumlelerinde "O" farkli anlamlarda kullanilmistir. Her birinin ne tur zamir oldugunu ve NEDEN oyle oldugunu acikla.',hint:'"O" kimi/neyi gosteriyor? Bir insani mi, bir nesneyi mi?',answer:'1. cumlede "O" bir insani ifade ediyor (sarkı soyleyen kisi) → kisi zamiri.\n2. cumlede "O" bir nesneyi gosteriyor (bardak) → isaret zamiri.\nFark: Kisi zamiri insanlarin yerine, isaret zamiri varliklari gostermek icin kullanilir.'}},
+    {tag:'teach',title:'Belgisiz ve Soru Zamirleri',content:`
+      <p><span class="keyword">Belgisiz zamirler</span>, kimin veya neyin kastedildigini tam olarak belirtmez:</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Belgisiz Zamir Ornekleri</div>
+        <div class="ex-sentence"><b>Herkes</b> → <em>"Herkes sinava hazirlandi."</em> (Kim? Belli degil, hepsi.)</div>
+        <div class="ex-sentence"><b>Birisi</b> → <em>"Birisi kapiyi caliyor."</em> (Kim? Bilmiyoruz.)</div>
+        <div class="ex-sentence"><b>Hicbiri</b> → <em>"Hicbiri cevap veremedi."</em></div>
+        <div class="ex-sentence"><b>Bazilari, bircogi, hepsi</b> → hep belirsiz bir grubu anlatir</div>
+      </div>
+      <p><span class="keyword">Soru zamirleri</span> ise soru sormak icin kullanilir:</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Soru Zamirleri</div>
+        <div class="ex-sentence"><b>Kim</b> → <em>"Bunu <b>kim</b> yapti?"</em></div>
+        <div class="ex-sentence"><b>Ne</b> → <em>"Cantada <b>ne</b> var?"</em></div>
+        <div class="ex-sentence"><b>Kimi</b> → <em>"<b>Kimi</b> ariyorsun?"</em></div>
+        <div class="ex-sentence"><b>Nere</b> → <em>"<b>Nere</b>ye gidiyorsun?"</em></div>
+      </div>
+    `,exercise:{q:'"Herkes sinifa geldi ama birisi eksikti. Kim gelmemisti, kimse bilmiyordu."\n\nBu cumledeki tum zamirleri bul ve her birinin turunu yaz.',hint:'Cumleyi sozcuk sozcuk oku. Hangileri bir ismin yerine kullanilmis?',answer:'"Herkes" → belgisiz zamir (belirsiz bir topluluk)\n"birisi" → belgisiz zamir (belli olmayan bir kisi)\n"Kim" → soru zamiri (soru soruyor)\n"kimse" → belgisiz zamir (belirsiz kisi)'}},
+    {tag:'challenge',title:'Zamir Ustasi Meydan Okumasi',content:`
+      <p>Simdi ogrendiklerini birlestirme zamani! 4 tur zamiri de tek bir alistirmada kullanacaksin.</p>
+      <div class="example-card tip">
+        <div class="ex-label">Hatirlatma</div>
+        <div class="ex-sentence">1. <b>Kisi zamirleri:</b> ben, sen, o, biz, siz, onlar<br>2. <b>Isaret zamirleri:</b> bu, su, o, bunlar...<br>3. <b>Belgisiz zamirler:</b> herkes, birisi, hicbiri...<br>4. <b>Soru zamirleri:</b> kim, ne, kimi...</div>
+      </div>
+    `,exercise:{q:'Her zamir turundan bir tane kullanarak 4 cumle yaz. Her cumlenin yanina zamirin turunu belirt.\n\nOrnek: "Ben yarin gelecegim." → kisi zamiri',hint:'Sirayla dusun: kisi → isaret → belgisiz → soru',answer:'Ornek cevaplar:\n1) "Biz bu yaz denize gidecegiz." → kisi zamiri (biz)\n2) "Bunlar benim en sevdigim kitaplar." → isaret zamiri (bunlar)\n3) "Herkes cok eglendi." → belgisiz zamir (herkes)\n4) "Kim geldi?" → soru zamiri (kim)'}}
+  ]},
+  {id:'t2',floor:'turkce',title:'Edatlar ve Baglaclar',sub:'Sozcukleri birlestiren yardimcilar',steps:[
+    {tag:'teach',title:'Edat Nedir?',content:`
+      <p>Bazi sozcukler tek baslarina bir sey ifade etmez ama baska sozcuklerin yanina gelince anlam kazanir. Bunlara <span class="keyword">edat</span> (ilgec) denir.</p>
+      <p>Ornegin <strong>"icin"</strong> sozcugu tek basina bir anlam tasimaz. Ama:</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><em>"Sinav <b>icin</b> calistim."</em> → amac bildiriyor</div>
+        <div class="ex-sentence"><em>"Aslan <b>gibi</b> guclu."</em> → benzetme yapiyor</div>
+        <div class="ex-sentence"><em>"Senin <b>kadar</b> hizli degilim."</em> → karsilastirma yapiyor</div>
+        <div class="ex-sentence"><em>"Kalem <b>ile</b> yazdim."</em> → arac bildiriyor</div>
+      </div>
+    `,exercise:{q:'"Annesi icin bir hediye aldi. Babasi gibi uzun boylu. Aksama kadar calisacak."\n\nBu cumlelerdeki edatlari bul ve her birinin ne anlam kattığini yaz.',hint:'Tek baslarina anlamsiz ama yanindaki sozcukle birlikte anlam kazanan sozcukleri ara.',answer:'"icin" → amac (annesi icin ne? hediye almak)\n"gibi" → benzetme (babasi gibi ne? uzun boylu)\n"kadar" → sinir/olcu (ne zamana kadar? aksama kadar)'}},
+    {tag:'teach',title:'Baglac Nedir?',content:`
+      <p><span class="keyword">Baglaclar</span>, sozcukleri veya cumleleri birbirine baglayan koprulerdir. Edatlardan farki: baglaclar iki tarafi <em>esit</em> sekilde baglar.</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Siralama Baglaclari</div>
+        <div class="ex-sentence"><b>ve</b> → <em>"Ali <b>ve</b> Ayse sinemaya gitti."</em></div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Zitlik Baglaclari</div>
+        <div class="ex-sentence"><b>ama, fakat</b> → <em>"Cok calisti <b>ama</b> basaramadi."</em></div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Neden Baglaclari</div>
+        <div class="ex-sentence"><b>cunku</b> → <em>"Gelemedi <b>cunku</b> hastaydı."</em></div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Secenekli Baglaclar</div>
+        <div class="ex-sentence"><b>veya, ya da</b> → <em>"Cay <b>veya</b> kahve?"</em></div>
+      </div>
+    `,exercise:{q:'Asagidaki cumlelerdeki baglaclari bul ve turlerini yaz:\n1) "Elma ve armut aldim."\n2) "Gitmek istedim ama izin vermediler."\n3) "Erken yattim cunku cok yorgundum."',hint:'Iki sozcugu veya cumleyi birlestiren sozcugu bul.',answer:'1) "ve" → siralama baglaci (iki meyveyi siraliyor)\n2) "ama" → zitlik baglaci (istemek ↔ izin vermemek zitligi)\n3) "cunku" → neden baglaci (neden yatti? cunku yorgun)'}},
+    {tag:'teach',title:'Edat mi Baglac mi?',content:`
+      <p><strong>"ile"</strong> sozcugu hem edat hem baglac olabilir. Nasil ayirt ederiz?</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Baglac "ile" — iki esit ogeyi baglar</div>
+        <div class="ex-sentence"><em>"Ali <b>ile</b> Veli okula gitti."</em> = Ali ve Veli (ikisi esit)</div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Edat "ile" — arac veya birliktelik bildirir</div>
+        <div class="ex-sentence"><em>"Otobus <b>ile</b> geldim."</em> → arac bildiriyor (ne ile?)</div>
+      </div>
+      <div class="example-card tip">
+        <div class="ex-label">&#128161; Kolay Yontem</div>
+        <div class="ex-sentence">"ile" yerine "ve" koyabiliyorsan → <b>baglactir</b>.<br>"Ali ile Veli" = "Ali ve Veli" ✅ → baglac<br>"Otobus ile geldim" = "Otobus ve geldim" ❌ → edat</div>
+      </div>
+    `,exercise:{q:'"Kalem ile yazdim" ve "Elif ile Zeynep parka gitti" cumlelerinde "ile" farkli gorevlerde. Her birinin edat mi baglac mi oldugunu "ve" yontemiyle acikla.',hint:'"ile" yerine "ve" koy, anlam bozulursa edattir.',answer:'"Kalem ile yazdim" → "Kalem ve yazdim" ❌ anlamsiz → edat (arac bildiriyor)\n"Elif ile Zeynep" → "Elif ve Zeynep" ✅ anlamli → baglac (iki kisiyi birbirine bagliyor)'}},
+    {tag:'challenge',title:'Karisik Alistirma',content:`<p>Simdi edatlari ve baglaclari ayni anda tanimlamanin zamani geldi!</p>`,exercise:{q:'Asagidaki paragrafi oku ve tum edat ve baglaclari bulup turlerini yaz:\n\n"Ali ve Ayse sinav icin cok calisti ama notlari dusuktu. Cunku dogru yontem kullanmadılar. Kardesim gibi duzenli calismalari gerekiyordu."',hint:'Sozcukleri tek tek incele. Hangisi baglac, hangisi edat? Ipucu: 5 tane var.',answer:'"ve" → siralama baglaci\n"icin" → edat (amac)\n"ama" → zitlik baglaci\n"cunku" → neden baglaci\n"gibi" → edat (benzetme)'}}
+  ]},
+  {id:'t3',floor:'turkce',title:'Fiiller ve Zaman Ekleri',sub:'Is, hareket ve olusum bildiren sozcukler',steps:[
+    {tag:'teach',title:'Fiil Nedir?',content:`
+      <p>Bir hareketi, bir isi veya bir durumu anlatan sozcuklere <span class="keyword">fiil (eylem)</span> denir. Turkce'de cumleler genellikle fiille biter.</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Ornekler</div>
+        <div class="ex-sentence"><b>kosuyorum</b> → hareket bildiriyor</div>
+        <div class="ex-sentence"><b>uyudum</b> → durum bildiriyor</div>
+        <div class="ex-sentence"><b>buyuyecek</b> → olusum bildiriyor</div>
+      </div>
+      <p>Her fiilin en yalın haline <span class="keyword">fiil koku</span> denir: <em>gel-, yaz-, oku-, gul-</em></p>
+    `,exercise:{q:'Bu cumlelerdeki fiilleri (eylemleri) bul:\n1) "Cocuklar bahcede oynuyor."\n2) "Dun aksam film izledik."\n3) "Yarin erken kalkacagim."',hint:'Her cumlede yapilan is/hareket ne?',answer:'1) oynuyor (hareket bildiriyor)\n2) izledik (is bildiriyor)\n3) kalkacagim (hareket bildiriyor)'}},
+    {tag:'teach',title:'Simdiki ve Genis Zaman',content:`
+      <p><span class="keyword">Simdiki Zaman (-yor)</span>: Su an yapilmakta olan eylemler.</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><em>"Simdi ders <b>calisiyorum</b>."</em> — tam simdi olan</div>
+        <div class="ex-sentence"><em>"Disari kar <b>yagiyor</b>."</em> — su an gerceklesen</div>
+      </div>
+      <p><span class="keyword">Genis Zaman (-r, -ar, -er)</span>: Her zaman gecerli olan, tekrarlanan eylemler.</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><em>"Her sabah erken <b>kalkarim</b>."</em> — her zaman yaptigim sey</div>
+        <div class="ex-sentence"><em>"Su 100 derecede <b>kaynar</b>."</em> — bilimsel gercek</div>
+      </div>
+    `,exercise:{q:'Bu cumlelerdeki fiilleri bul ve simdiki zaman mi genis zaman mi belirle:\n1) "Her gun sut icerim."\n2) "Simdi muzik dinliyorum."\n3) "Gunes dogudan dogar."',hint:'-yor → simdiki, -r/-ar/-er → genis',answer:'1) "icerim" → genis zaman (her gun tekrarlanan)\n2) "dinliyorum" → simdiki zaman (su an olan)\n3) "dogar" → genis zaman (her zaman gecerli gercek)'}},
+    {tag:'teach',title:'Gecmis ve Gelecek Zaman',content:`
+      <p><span class="keyword">Gorülen Gecmis (-di)</span>: Yasanmis, gozle gorulmus olaylar.</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><em>"Dun sinemaya <b>gittim</b>."</em> — ben yasadim, gordum</div>
+      </div>
+      <p><span class="keyword">Duyulan Gecmis (-mis)</span>: Baskalarindan duyulan veya sonradan farkedilen.</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><em>"Ali sinifi <b>gecmis</b>."</em> — birinden duydum</div>
+      </div>
+      <p><span class="keyword">Gelecek Zaman (-ecek/-acak)</span>: Henuz olmamis, ileride olacak.</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><em>"Yarin erken <b>kalkacagim</b>."</em> — henuz olmadi</div>
+      </div>
+    `,exercise:{q:'"Geldim", "Gelmis", "Gelecek" — bu uc fiilin zamanlari nedir ve aralarindaki fark ne? Her biri icin bir ornek cumle yaz.',hint:'-di → yasadim, -mis → duydum, -ecek → henuz olmadi',answer:'"Geldim" → gorülen gecmis zaman (ben yasadim): "Dun eve geldim."\n"Gelmis" → duyulan gecmis zaman (baskasından duydum): "Misafir gelmis ama ben evde yoktum."\n"Gelecek" → gelecek zaman (henuz olmadi): "Annem yarin gelecek."'}},
+    {tag:'teach',title:'Dilek Kipleri',content:`
+      <p>Haber kipleri olan biten eylemleri anlatir. <span class="keyword">Dilek kipleri</span> ise istek, sart, gereklilik ve emir gibi henuz gerceklesmemis durumlari ifade eder.</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><b>Gereklilik (-meli/-mali):</b> <em>"Ders <b>calismaliyim</b>."</em> → yapilmasi gereken</div>
+        <div class="ex-sentence"><b>Istek (-e/-a):</b> <em>"Biraz dinlen<b>eyim</b>."</em> → istek</div>
+        <div class="ex-sentence"><b>Sart (-se/-sa):</b> <em>"Yagmur yag<b>sa</b> evde kalirim."</em> → kosul</div>
+        <div class="ex-sentence"><b>Emir:</b> <em>"<b>Gel</b> buraya!"</em> → dogrudan emir</div>
+      </div>
+    `,exercise:{q:'"Okumak" fiilini 4 dilek kipinde cekimle (ben icin) ve her birini bir cumlede kullan.',hint:'Gereklilik: -meli, Istek: -e/-a, Sart: -se/-sa, Emir: yalin hali',answer:'Gereklilik: "Okumaliyim." → "Her gun kitap okumaliyim."\nIstek: "Okuyayim." → "Bu aksam biraz okuyayim."\nSart: "Okusam." → "Bu kitabi okusam cok sey ogrenirim."\nEmir: "Oku!" → "Haydi, bu sayfayi oku!"'}},
+    {tag:'challenge',title:'Fiil Ustasi',content:`<p>Tum zaman ve kipleri bir arada kullanma vakti!</p>`,exercise:{q:'"Yazmak" fiilini su 7 zamanda/kipte cekimle (ben icin): Simdiki, Genis, Gorülen gecmis, Duyulan gecmis, Gelecek, Gereklilik, Sart',hint:'Her zaman ekini sirasiyla ekle: -yor, -r, -di, -mis, -ecek, -meli, -se',answer:'Simdiki: yaziyorum\nGenis: yazarim\nGorülen gecmis: yazdim\nDuyulan gecmis: yazmisum\nGelecek: yazacagim\nGereklilik: yazmaliyim\nSart: yazsam'}}
+  ]},
+  {id:'t4',floor:'turkce',title:'Yazim Kurallari',sub:'de/da, ki, buyuk harf ve noktalama',steps:[
+    {tag:'teach',title:'de/da Nasil Yazilir?',content:`
+      <p>Turkce'de en cok karistirilan konu: <span class="keyword">"de/da"</span> ayri mi bitisik mi yazilir?</p>
+      <p><strong>Kural cok basit:</strong></p>
+      <div class="example-card highlight">
+        <div class="ex-label">Bitisik yazilir (hal eki) → "Nerede?" sorusunun cevabi</div>
+        <div class="ex-sentence"><em>"Ev<b>de</b> kaldim."</em> → Nerede kaldim? Evde. ✅</div>
+        <div class="ex-sentence"><em>"Okul<b>da</b> gorusuruz."</em> → Nerede? Okulda. ✅</div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Ayri yazilir (baglac) → "dahi, bile" anlaminda</div>
+        <div class="ex-sentence"><em>"Ben <b>de</b> geldim."</em> → Ben dahi geldim. ✅</div>
+        <div class="ex-sentence"><em>"O <b>da</b> biliyor."</em> → O dahi biliyor. ✅</div>
+      </div>
+      <div class="example-card tip">
+        <div class="ex-label">&#128161; Kolay Yontem</div>
+        <div class="ex-sentence">Cumlden "de/da"yi cikar. Anlam bozulmazsa → <b>baglac (ayri)</b>. Bozulursa → <b>hal eki (bitisik)</b>.<br><br>"Ben de geldim" → "Ben geldim" ✅ → ayri<br>"Evde kaldim" → "Ev kaldim" ❌ → bitisik</div>
+      </div>
+    `,exercise:{q:'Hangisi dogru? Neden?\na) "Parkta da oynadik." mu, "Parktada oynadik." mu?\nb) "Masada kitap var." mi, "Masa da kitap var." mi?',hint:'Her cumlede "de/da"yi cikarip anlama bak.',answer:'a) "Parkta da oynadik." ✅ → "da" baglac (dahi anlaminda, cikarilsa "parkta oynadik" olur, anlam bozulmaz)\nb) "Masada kitap var." ✅ → "-da" hal eki (nerede? masada, cikarilsa "masa kitap var" olur, anlam bozulur)'}},
+    {tag:'teach',title:'"ki" nin Yazimi',content:`
+      <p><span class="keyword">"ki"</span> de karistirilan bir sozcuktur:</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Ayri yazilir (baglac) → iki cumleyi baglar</div>
+        <div class="ex-sentence"><em>"Biliyorum <b>ki</b> basaracagim."</em></div>
+        <div class="ex-sentence"><em>"O kadar guzel <b>ki</b> anlatamam."</em></div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Bitisik yazilir (ek) → yer/zaman/aitlik bildirir</div>
+        <div class="ex-sentence"><em>"Ev<b>deki</b> kitaplar" (evde olan)</em></div>
+        <div class="ex-sentence"><em>"Dun<b>ku</b> sinav" (dune ait)</em></div>
+        <div class="ex-sentence"><em>"Benim<b>ki</b> daha guzel" (bana ait)</em></div>
+      </div>
+      <div class="example-card tip">
+        <div class="ex-label">&#128161; Istisnalar</div>
+        <div class="ex-sentence"><b>halbuki, oysaki, sanki, meğerki</b> → bitisik yazilir (ezberle!)</div>
+      </div>
+    `,exercise:{q:'Bu cumlelerde "ki" ayri mi bitisik mi yazilmali? Her birini acikla:\n1) "Penceredeki cicek solmus."\n2) "Duydun mu ki yarin tatil?"',hint:'Ek mi baglac mi? Yer/aitlik bildiriyorsa ek, cumle bagliyorsa baglac.',answer:'1) "Penceredeki" → bitisik, cunku "-ki" yer bildiren bir ek (pencerede olan)\n2) "ki" → ayri, cunku baglac (iki cumleyi bagliyor: duydun mu + yarin tatil)'}},
+    {tag:'teach',title:'Noktalama Isaretleri',content:`
+      <p>Dogru noktalama kullanmak, yazinda anlami netlestirir. En onemli kurallar:</p>
+      <div class="example-card highlight">
+        <div class="ex-label">Virgul (,) ne zaman kullanilir?</div>
+        <div class="ex-sentence"><b>Siralama:</b> <em>"Elma<b>,</b> armut<b>,</b> portakal aldim."</em></div>
+        <div class="ex-sentence"><b>Seslenme:</b> <em>"Ali<b>,</b> buraya gel."</em></div>
+        <div class="ex-sentence"><b>Ara soz:</b> <em>"Babam<b>,</b> bildigin gibi<b>,</b> ogretmendir."</em></div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">Iki Nokta (:) ve Noktalı Virgul (;)</div>
+        <div class="ex-sentence"><b>Iki nokta:</b> aciklama/ornekten once → <em>"Uc renk aldi<b>:</b> kirmizi, mavi, yesil."</em></div>
+        <div class="ex-sentence"><b>Noktali virgul:</b> baglantili cumleler arasi → <em>"Kimi okur<b>;</b> kimi yazar."</em></div>
+      </div>
+    `,exercise:{q:'Bu cumleye dogru noktalama isaretlerini koy:\n"Ali Ayse ve Mehmet markete gitti Sut peynir ekmek ve yumurta aldilar"',hint:'Siralama → virgul, cumle sonu → nokta',answer:'"Ali, Ayse ve Mehmet markete gitti. Sut, peynir, ekmek ve yumurta aldilar." (Isim siralamasinda virgul + cumle sonunda nokta)'}},
+    {tag:'challenge',title:'Yazim Dedektifi',content:`<p>Hatalari bul, duzelt! Gercek bir yazim dedektifi ol.</p>`,exercise:{q:'Bu paragraftaki TUM yazim ve noktalama hatalarini bul ve duzelt:\n\n"istanbul da guzel bir sehirdir turkiyenin baskenti ankaradir bende istanbulda yasiyorum okulda ki arkadaslarimda cok iyi"',hint:'Buyuk harf, de/da, ki, nokta, virgul... hepsini kontrol et!',answer:'Duzeltilmis:\n"Istanbul da guzel bir sehirdir. Turkiye\'nin baskenti Ankara\'dir. Ben de Istanbul\'da yasiyorum. Okuldaki arkadaslarim da cok iyi."\n\nHatalar: Istanbul buyuk harf, "da" ayri (baglac=dahi), cumle sonu nokta eksik, Turkiye/Ankara buyuk harf, "bende" → "ben de" (baglac), "okulda ki" → "okuldaki" (ek, bitisik), "arkadaslarimda" → "arkadaslarim da" (baglac, ayri)'}}
+  ]},
+  {id:'t5',floor:'turkce',title:'Paragraf ve Metin Analizi',sub:'Ana fikir, metin turleri, anlatici',steps:[
+    {tag:'teach',title:'Paragrafin Bolumleri',content:`
+      <p>Her paragrafin 3 bolumu vardir:</p>
+      <div class="example-card highlight">
+        <div class="ex-sentence"><b>Giris:</b> Konuya ilgiyi ceker, genel bir giris yapar.</div>
+        <div class="ex-sentence"><b>Gelisme:</b> Konu detaylandirilir, ornekler verilir.</div>
+        <div class="ex-sentence"><b>Sonuc:</b> Konu toparlanir, ana fikir vurgulanir.</div>
+      </div>
+      <div class="example-card">
+        <div class="ex-label">Ornek Paragraf</div>
+        <div class="ex-sentence"><em>"<b>[G]</b> Kitap okumak insanin hayatini zenginlestirir. <b>[Gel]</b> Kitap okuyan insanlar daha genis bir kelime hazinesine sahiptir. Farkli kulturleri ve dusunceleri tanimak da okuyarak mumkundur. <b>[S]</b> Bu nedenle herkes gunde en az yarim saat kitap okumalidir."</em></div>
+      </div>
+    `,exercise:{q:'Asagidaki cumleleri Giris(G), Gelisme(Gel), Sonuc(S) olarak sirala:\na) "Kisacasi spor herkes icin faydalidir."\nb) "Spor yapmak hem bedeni hem zihni guclendirir."\nc) "Duzenli spor yapanlar daha az hastalanir ve daha iyi uyur."',hint:'Genel giris → detay → sonuc kapanisi',answer:'b) Giris → genel bir giris yapıyor\nc) Gelisme → ornekler ve detaylar veriyor\na) Sonuc → "Kisacasi" ile toparliyor\n\nSiralama: b → c → a'}},
+    {tag:'teach',title:'Ana Fikir Bulma',content:`
+      <p><span class="keyword">Ana fikir</span>, yazarin paragrafta vermek istedigi temel mesajdir. Her paragrafta bir tane vardir.</p>
+      <div class="example-card tip">
+        <div class="ex-label">&#128161; Ana Fikri Nasil Bulurum?</div>
+        <div class="ex-sentence">1. "Yazar ne anlatmak istiyor?" diye sor.<br>2. En cok tekrar eden dusunceye bak.<br>3. Genellikle ilk veya son cumlede gizlidir.<br>4. Bu paragrafa tek cumlede baslik ne koyardim?</div>
+      </div>
+    `,exercise:{q:'"Sabah kahvaltisi gunun en onemli ogununudur. Kahvalti yapan ogrenciler daha iyi odaklanir. Arastirmalar, kahvalti atlamanin hafizayi olumsuz etkiledigini gosteriyor. Bu yuzden her gun duzenli kahvalti yapmaliyiz."\n\nBu paragrafin ana fikrini tek cumlede yaz.',hint:'Yazar ne anlatmak istiyor? Tekrar eden tema ne?',answer:'Ana fikir: Sabah kahvaltisi saglik ve odaklanma icin cok onemlidir ve atlanmamalidir.\n(Paragrafta kahvaltinin onemi surekli vurgulaniyor, son cumlede sonuc olarak belirtiliyor.)'}},
+    {tag:'teach',title:'Anlatici Turleri',content:`
+      <p>Her hikayeyi birisi anlatir. Bu kisi <span class="keyword">anlatici</span>dir. Uc turu vardir:</p>
+      <div class="example-card highlight">
+        <div class="ex-label">1. Birinci Kisi (Ben Anlatici)</div>
+        <div class="ex-sentence"><em>"Sabah uyandim, pencereyi actim. Hava cok guzeldi."</em><br>→ "Ben" agzindan yazilmis, olaylari yasayan anlatir.</div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">2. Hakim (Tanri) Anlatici</div>
+        <div class="ex-sentence"><em>"Ali icinden cok korkuyordu ama bunu kimseye belli etmek istemiyordu."</em><br>→ Karakterin ic dusuncelerini biliyor!</div>
+      </div>
+      <div class="example-card highlight">
+        <div class="ex-label">3. Gozlemci Anlatici</div>
+        <div class="ex-sentence"><em>"Cocuk sessizce oturdu. Yuzunde bir ifade yoktu."</em><br>→ Sadece distan gordugunu anlatir, ic dunyayi bilmez.</div>
+      </div>
+    `,exercise:{q:'"Murat kapida duraksadi. Kalbi hizla atiyordu. Iceri girmekten korkuyordu ama bunu kimseye gostermek istemiyordu."\n\nBu metindeki anlatici turunu belirle ve NEDEN o tur oldugunu 2-3 cumle ile acikla.',hint:'Anlatici karakterin dusuncelerini biliyor mu?',answer:'Hakim (tanri) anlatici. Cunku anlatici Murat\'in ic dunyasini biliyor: "kalbi hizla atiyordu" (fiziksel his), "korkuyordu" (duygu), "gostermek istemiyordu" (niyet). Gozlemci anlatici bunlari bilemezdi, birinci kisi anlatici olsa "ben" derdi.'}},
+    {tag:'challenge',title:'Metin Analisti',content:`<p>Bir metni bastan sona analiz et!</p>`,exercise:{q:'Kisa bir hikaye yaz (5-6 cumle). Sonra kendi hikayeni analiz et:\n1) Ana fikir ne?\n2) Anlatici turu ne?\n3) Hikaye unsurlari: olay, kisi, mekan, zaman',hint:'Once hikayeyi yaz, sonra analizini yap. Herhangi bir konu secebilirsin.',answer:'Ornek:\nHikaye: "Gecen yaz Antalya\'da dedemin evine gittim. Bir gun sahilde yururken eski bir sikke buldum. Cok heyecanlandim ve hemen dedeme gosterdim. Dedem bunun Osmanli donemindan kalma oldugunu soyledi. O gun cok mutlu oldum."\n\nAnaliz:\n1) Ana fikir: Beklenmedik kesifler insani mutlu eder.\n2) Anlatici: Birinci kisi (ben anlatici) — "gittim, buldum, gosterdim"\n3) Unsurlar: Olay=sikke bulmak, Kisi=ben+dedem, Mekan=Antalya sahil, Zaman=gecen yaz'}}
+  ]},
+  // ===== INGILIZCE =====
+  {id:'i1',floor:'ingilizce',title:'Unit 6: Occupations',sub:'Jobs, can/can\'t, was/were',steps:[
+    {tag:'teach',title:'Meslekler (Jobs)',content:`
+      <p>Ingilizce'de meslekleri <span class="ing-keyword">occupations</span> veya <span class="ing-keyword">jobs</span> olarak isimlendiririz.</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Common Jobs</div>
+        <ul>
+          <li><b>doctor</b> (doktor) → <em>"My mother is a <b>doctor</b>."</em></li>
+          <li><b>teacher</b> (ogretmen) → <em>"Mr. Yilmaz is our <b>teacher</b>."</em></li>
+          <li><b>engineer</b> (muhendis) → <em>"I want to be an <b>engineer</b>."</em></li>
+          <li><b>firefighter</b> (itfaiyeci) → <em>"<b>Firefighters</b> are brave."</em></li>
+          <li><b>nurse</b> (hemshire) → <em>"The <b>nurse</b> helped me."</em></li>
+          <li><b>pilot</b> → <em>"A <b>pilot</b> flies planes."</em></li>
+          <li><b>vet</b> (veteriner) → <em>"I took my cat to the <b>vet</b>."</em></li>
+          <li><b>chef</b> (asci) → <em>"The <b>chef</b> cooked pasta."</em></li>
+        </ul>
+      </div>
+    `,exercise:{q:'Hayalindeki meslegi Ingilizce yaz ve o meslegin ne yaptigini 2 cumle ile anlat.\nOrnek: "I want to be a doctor. Doctors help sick people."',hint:'Meslek ismi + ne yapar?',answer:'Ornek: "I want to be a vet. Vets take care of animals. They help sick cats and dogs."'}},
+    {tag:'teach',title:'Can / Can\'t (Yetenek)',content:`
+      <p><span class="ing-keyword">can</span> = yapabilirim, <span class="ing-keyword">can't</span> = yapamam. Yetenek veya beceri ifade eder.</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Olumlu: Ozne + can + fiil</div>
+        <div class="ex-sentence"><em>"I <b>can</b> swim."</em> → Yuzebilirim.</div>
+        <div class="ex-sentence"><em>"She <b>can</b> play the guitar."</em> → Gitar calabilir.</div>
+      </div>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Olumsuz: Ozne + can't + fiil</div>
+        <div class="ex-sentence"><em>"I <b>can't</b> cook."</em> → Yemek yapamam.</div>
+      </div>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Soru: Can + ozne + fiil?</div>
+        <div class="ex-sentence"><em>"<b>Can</b> you ride a bike?"</em> → Bisiklet surebilir misin?</div>
+        <div class="ex-sentence"><em>"Yes, I <b>can</b>." / "No, I <b>can't</b>."</em></div>
+      </div>
+    `,exercise:{q:'Kendini tanit! 3 sey yazabildigin (can) ve 2 sey yazamadigin (can\'t) cumle yaz Ingilizce olarak.',hint:'I can... / I can\'t...',answer:'Ornek:\n"I can swim." "I can play football." "I can speak Turkish."\n"I can\'t play the piano." "I can\'t drive a car."'}},
+    {tag:'teach',title:'Was / Were (Gecmis "to be")',content:`
+      <p><span class="ing-keyword">was</span> ve <span class="ing-keyword">were</span>, "am/is/are" fiillerinin gecmis zamanidir.</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Kural</div>
+        <div class="ex-sentence"><b>was</b> → I, he, she, it ile kullanilir</div>
+        <div class="ex-sentence"><b>were</b> → you, we, they ile kullanilir</div>
+      </div>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Ornekler</div>
+        <div class="ex-sentence"><em>"I <b>was</b> happy yesterday."</em> → Dun mutluydum.</div>
+        <div class="ex-sentence"><em>"They <b>were</b> at school."</em> → Okuldaydilar.</div>
+        <div class="ex-sentence"><em>"She <b>wasn't</b> tired."</em> → Yorgun degildi.</div>
+        <div class="ex-sentence"><em>"<b>Were</b> you at home?"</em> → Evde miydin?</div>
+      </div>
+    `,exercise:{q:'Bosluklari was veya were ile doldur:\n1) "I ___ at the park yesterday."\n2) "They ___ very happy."\n3) "___ she a good student?"\n4) "We ___ not ready."',hint:'I/he/she/it → was, you/we/they → were',answer:'1) "I was at the park yesterday."\n2) "They were very happy."\n3) "Was she a good student?"\n4) "We were not ready."'}},
+    {tag:'challenge',title:'Unit 6 Challenge',content:`<p>Ogrendiklerini birlestir!</p>`,exercise:{q:'Bir meslek sec. O meslek hakkinda 5 cumle yaz. Icinde can, can\'t, was ve were kullan.\nOrnek: "A teacher can teach students. A teacher can\'t fly planes..."',hint:'Meslek + yetenekler + gecmis zaman',answer:'Ornek:\n"I want to be a doctor. A doctor can help sick people. A doctor can\'t fly airplanes. My uncle was a doctor. My parents were very proud of him."'}}
+  ]},
+  {id:'i2',floor:'ingilizce',title:'Unit 7: Holidays',sub:'Simple Past Tense - gecmis zaman',steps:[
+    {tag:'teach',title:'Simple Past - Duzenli Fiiller',content:`
+      <p><span class="ing-keyword">Simple Past Tense</span> gecmiste olan bitmis eylemleri anlatir. Duzenli fiillere <span class="ing-keyword">-ed</span> eklenir:</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Kural</div>
+        <div class="ex-sentence">play → play<b>ed</b> | watch → watch<b>ed</b> | visit → visit<b>ed</b></div>
+        <div class="ex-sentence">like → lik<b>ed</b> (e duser) | stop → stopp<b>ed</b> (son harf 2x)</div>
+        <div class="ex-sentence">study → studi<b>ed</b> (y→ied)</div>
+      </div>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Ornekler</div>
+        <div class="ex-sentence"><em>"I <b>played</b> football yesterday."</em></div>
+        <div class="ex-sentence"><em>"We <b>visited</b> our grandparents."</em></div>
+        <div class="ex-sentence"><em>"She <b>watched</b> a movie last night."</em></div>
+      </div>
+    `,exercise:{q:'Bu fiillere -ed ekini dogru sekilde ekle ve birer cumle yaz:\n1) walk → ?\n2) dance → ?\n3) carry → ?',hint:'walk+ed, dance (e duser)+d, carry (y→ied)',answer:'1) walked → "I walked to school yesterday."\n2) danced → "We danced at the party."\n3) carried → "He carried the heavy box."'}},
+    {tag:'teach',title:'Duzensiz (Irregular) Fiiller',content:`
+      <p>Bazi fiiller kurala uymaz, bunlari <span class="ing-keyword">ezberlemek</span> gerekir:</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">En Onemli Duzensiz Fiiller</div>
+        <ul>
+          <li><b>go → went</b> — <em>"I <b>went</b> to Antalya."</em></li>
+          <li><b>eat → ate</b> — <em>"We <b>ate</b> fish."</em></li>
+          <li><b>see → saw</b> — <em>"I <b>saw</b> a dolphin."</em></li>
+          <li><b>buy → bought</b> — <em>"She <b>bought</b> a dress."</em></li>
+          <li><b>swim → swam</b> — <em>"They <b>swam</b> in the sea."</em></li>
+          <li><b>have → had</b> — <em>"We <b>had</b> fun."</em></li>
+          <li><b>take → took</b> — <em>"I <b>took</b> photos."</em></li>
+          <li><b>make → made</b> — <em>"Mom <b>made</b> a cake."</em></li>
+        </ul>
+      </div>
+    `,exercise:{q:'Bu fiillerin gecmis zamanini yaz:\n1) go → ?\n2) eat → ?\n3) see → ?\n4) buy → ?\n5) swim → ?',hint:'Hepsi duzensiz: kuralsiz, ezber!',answer:'1) go → went\n2) eat → ate\n3) see → saw\n4) buy → bought\n5) swim → swam'}},
+    {tag:'teach',title:'Olumsuz ve Soru',content:`
+      <p><span class="ing-keyword">Olumsuz:</span> didn't + yalin fiil (ed EKLENMEZ!)</p>
+      <div class="example-card ing-hl">
+        <div class="ex-sentence">✅ <em>"I <b>didn't go</b> to school."</em></div>
+        <div class="ex-sentence">❌ <em>"I didn't went..."</em> → YANLIS!</div>
+      </div>
+      <p><span class="ing-keyword">Soru:</span> Did + ozne + yalin fiil?</p>
+      <div class="example-card ing-hl">
+        <div class="ex-sentence">✅ <em>"<b>Did</b> you <b>watch</b> the movie?"</em></div>
+        <div class="ex-sentence">❌ <em>"Did you watched...?"</em> → YANLIS!</div>
+        <div class="ex-sentence"><em>"Yes, I did." / "No, I didn't."</em></div>
+      </div>
+    `,exercise:{q:'Bu cumleleri olumsuz ve soru haline getir:\n1) "I played tennis." → Olumsuz: ? / Soru: ?\n2) "She went to İstanbul." → Olumsuz: ? / Soru: ?',hint:'didn\'t + yalin fiil! (ed veya duzensiz hal KALKAR)',answer:'1) Olumsuz: "I didn\'t play tennis." Soru: "Did you play tennis?"\n2) Olumsuz: "She didn\'t go to Istanbul." Soru: "Did she go to Istanbul?"\n(Dikkat: went → go\'ya doner!)'}},
+    {tag:'challenge',title:'Tatil Hikayesi',content:`<p>Tum ogrendiklerini bir hikayede birlestir!</p>`,exercise:{q:'Gecen tatilini (gercek veya hayal) 6-7 cumle ile anlat. En az 3 duzenli, 2 duzensiz fiil ve 1 olumsuz cumle kullan.',hint:'Last summer/holiday... I went... I played... I didn\'t...',answer:'Ornek:\n"Last summer, I went to Bodrum with my family. We stayed at a hotel near the beach. I swam in the sea every day. We visited ancient ruins and took many photos. I ate delicious kebab. I didn\'t want to leave! We had an amazing holiday."'}}
+  ]},
+  {id:'i3',floor:'ingilizce',title:'Unit 8: Bookworms',sub:'Prepositions - in, on, at',steps:[
+    {tag:'teach',title:'Zaman Edatlari (Time)',content:`
+      <p>Ingilizce'de zaman ifade ederken <span class="ing-keyword">in, on, at</span> edatlarini kullaniriz:</p>
+      <div class="example-card ing-hl">
+        <div class="ex-sentence"><b>in</b> → aylar, yillar, mevsimler, gun dilimleri<br><em>"<b>in</b> March, <b>in</b> 2025, <b>in</b> summer, <b>in</b> the morning"</em></div>
+        <div class="ex-sentence"><b>on</b> → gunler, tarihler<br><em>"<b>on</b> Monday, <b>on</b> March 5th, <b>on</b> my birthday"</em></div>
+        <div class="ex-sentence"><b>at</b> → saatler, ozel anlar<br><em>"<b>at</b> 7 o'clock, <b>at</b> night, <b>at</b> noon"</em></div>
+      </div>
+    `,exercise:{q:'Bosluklari in, on veya at ile doldur:\n1) "I wake up ___ 7 o\'clock."\n2) "My birthday is ___ April."\n3) "We have a test ___ Friday."\n4) "I read books ___ the evening."',hint:'Saat→at, Ay→in, Gun→on, Donem→in',answer:'1) at 7 o\'clock (saat → at)\n2) in April (ay → in)\n3) on Friday (gun → on)\n4) in the evening (gun dilimi → in)'}},
+    {tag:'teach',title:'Yer Edatlari (Place)',content:`
+      <p>Nesnelerin ve kisilerin yerini anlatmak icin <span class="ing-keyword">prepositions of place</span> kullaniriz:</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Temel Yer Edatlari</div>
+        <div class="ex-sentence"><b>in</b> → ic mekan → <em>"The pen is <b>in</b> the bag."</em></div>
+        <div class="ex-sentence"><b>on</b> → yuzey → <em>"The book is <b>on</b> the desk."</em></div>
+        <div class="ex-sentence"><b>under</b> → altinda → <em>"The cat is <b>under</b> the bed."</em></div>
+        <div class="ex-sentence"><b>next to</b> → yaninda → <em>"I sit <b>next to</b> Ali."</em></div>
+        <div class="ex-sentence"><b>between</b> → arasinda → <em>"The school is <b>between</b> the park and the hospital."</em></div>
+        <div class="ex-sentence"><b>behind</b> → arka → <em>"The garden is <b>behind</b> the house."</em></div>
+        <div class="ex-sentence"><b>in front of</b> → on → <em>"The car is <b>in front of</b> the garage."</em></div>
+      </div>
+    `,exercise:{q:'Odandaki 4 esyanin yerini 4 farkli preposition kullanarak Ingilizce anlat.',hint:'My bag is... My books are... My phone is...',answer:'Ornek:\n"My bag is under the desk."\n"My books are on the shelf."\n"My phone is next to my bed."\n"My lamp is between my books and my clock."'}},
+    {tag:'challenge',title:'Prepositions Master',content:`<p>Zaman ve yer edatlarini birlestir!</p>`,exercise:{q:'Gunluk rutinini 5 cumle ile anlat. Her cumlede en az bir preposition (in, on, at, under, next to vb.) kullan.',hint:'I wake up at... I go to school on... My school is next to...',answer:'Ornek:\n"I wake up at 7 o\'clock in the morning. My school is next to the park. I sit between Elif and Mert in class. On Friday, we have art class. I read books on my bed at night."'}}
+  ]},
+  {id:'i4',floor:'ingilizce',title:'Unit 9: Saving the Planet',sub:'Should/Shouldn\'t, Imperatives',steps:[
+    {tag:'teach',title:'Should / Shouldn\'t',content:`
+      <p><span class="ing-keyword">Should</span> = yapmaliyiz (tavsiye), <span class="ing-keyword">Shouldn't</span> = yapmamaliyiz.</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Should (olumlu tavsiye)</div>
+        <div class="ex-sentence"><em>"We <b>should</b> recycle paper."</em> → Kagit geri donusturmeliyiz.</div>
+        <div class="ex-sentence"><em>"You <b>should</b> save water."</em> → Su tasarrufu yapmalisin.</div>
+      </div>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Shouldn't (olumsuz tavsiye)</div>
+        <div class="ex-sentence"><em>"We <b>shouldn't</b> waste electricity."</em> → Elektrik israf etmemeliyiz.</div>
+        <div class="ex-sentence"><em>"You <b>shouldn't</b> throw trash on the ground."</em></div>
+      </div>
+    `,exercise:{q:'Cevre icin 2 "should" ve 2 "shouldn\'t" cumlesi yaz.',hint:'We should + iyi sey / We shouldn\'t + kotu sey',answer:'Should: "We should plant more trees." "We should use less plastic."\nShouldn\'t: "We shouldn\'t pollute rivers." "We shouldn\'t cut down forests."'}},
+    {tag:'teach',title:'Imperatives (Emir Cumleleri)',content:`
+      <p><span class="ing-keyword">Imperative</span> cumleler dogrudan emir veya talimat verir:</p>
+      <div class="example-card ing-hl">
+        <div class="ex-sentence"><b>Olumlu:</b> Fiil ile baslar → <em>"<b>Turn off</b> the lights!"</em></div>
+        <div class="ex-sentence"><b>Olumsuz:</b> Don't + fiil → <em>"<b>Don't waste</b> water!"</em></div>
+      </div>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Cevre Posterleri</div>
+        <div class="ex-sentence"><em>"<b>Save</b> energy!" | "<b>Recycle</b> your waste!"</em></div>
+        <div class="ex-sentence"><em>"<b>Don't</b> throw trash!" | "<b>Don't</b> waste paper!"</em></div>
+      </div>
+    `,exercise:{q:'Okulun icin bir cevre posteri tasarla: 3 olumlu emir ve 2 olumsuz emir cumlesi yaz.',hint:'Fiil ile basla! Don\'t + fiil olumsuz yapar.',answer:'Olumlu:\n"Save water!" "Plant trees!" "Recycle paper and plastic!"\nOlumsuz:\n"Don\'t throw trash on the ground!" "Don\'t waste electricity!"'}},
+    {tag:'challenge',title:'Planet Protector',content:`<p>Bir cevre kampanyasi yaz!</p>`,exercise:{q:'Cevre koruma hakkinda bir kisa konusma yaz (6-8 cumle). should, shouldn\'t ve imperative cumleleri karistir.',hint:'Start with a problem, give advice, end with a call to action!',answer:'Ornek:\n"Our planet is in danger. We should protect it! We should recycle paper, plastic and glass. We shouldn\'t waste water or electricity. Don\'t throw trash on the ground! Plant more trees! Save energy! Together, we can save our beautiful planet."'}}
+  ]},
+  {id:'i5',floor:'ingilizce',title:'Unit 10: Democracy',sub:'Rights, rules, do\'s & don\'ts',steps:[
+    {tag:'teach',title:'Haklar ve Sorumluluklar',content:`
+      <p>Bu unitede <span class="ing-keyword">demokrasi</span> ve <span class="ing-keyword">vatandaslik</span> kavramlarini ogrenecegiz.</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">Key Words</div>
+        <ul>
+          <li><b>democracy</b> – demokrasi</li>
+          <li><b>rights</b> – haklar → <em>"Everyone has <b>rights</b>."</em></li>
+          <li><b>responsibilities</b> – sorumluluklar</li>
+          <li><b>vote</b> – oy vermek</li>
+          <li><b>freedom</b> – ozgurluk</li>
+          <li><b>equality</b> – esitlik</li>
+          <li><b>respect</b> – saygi</li>
+          <li><b>fair</b> – adil</li>
+        </ul>
+      </div>
+    `,exercise:{q:'Bu kelimeleri kullanarak 3 cumle yaz: rights, respect, equality',hint:'Everyone has... We should... It means...',answer:'Ornek:\n"Everyone has the right to education."\n"We should respect different opinions."\n"Equality means everyone is treated the same."'}},
+    {tag:'teach',title:'Do\'s and Don\'ts',content:`
+      <p>Kurallar koymak icin <span class="ing-keyword">Do's</span> (yap) ve <span class="ing-keyword">Don'ts</span> (yapma) kullaniriz:</p>
+      <div class="example-card ing-hl">
+        <div class="ex-label">School Rules</div>
+        <div class="ex-sentence"><b>Do:</b> <em>"Respect your teachers." "Help your classmates." "Listen carefully."</em></div>
+        <div class="ex-sentence"><b>Don't:</b> <em>"Don't bully others." "Don't cheat." "Don't be late."</em></div>
+      </div>
+    `,exercise:{q:'Sinifin icin 3 Do ve 3 Don\'t kurali yaz Ingilizce olarak.',hint:'Do + olumlu davranis / Don\'t + olumsuz davranis',answer:'Do: "Do listen to the teacher." "Do raise your hand." "Do be kind to everyone."\nDon\'t: "Don\'t use your phone in class." "Don\'t talk when someone is speaking." "Don\'t copy homework."'}},
+    {tag:'challenge',title:'Democracy Speech',content:`<p>Kisa bir demokrasi konusmasi yaz!</p>`,exercise:{q:'Sinif baskanligina aday olduguunu hayal et. 5-6 cumlelik bir secim konusmasi yaz Ingilizce. rights, respect, fair ve should kelimelerini kullan.',hint:'Dear friends... I believe... We should... I promise...',answer:'Ornek:\n"Dear friends, I want to be your class president. I believe in equality and respect. Everyone has the right to share their ideas. We should listen to each other. I promise to be fair to everyone. Together, we can make our class the best! Vote for me!"'}}
+  ]}
+];
+
+// ======== RENDER HOME ========
+function renderHome(){
+  const tRooms=document.getElementById('turkce-rooms');
+  const iRooms=document.getElementById('ingilizce-rooms');
+  tRooms.innerHTML='';iRooms.innerHTML='';
+  let tIdx=0,iIdx=0;
+  lessons.forEach((lesson,li)=>{
+    const isT=lesson.floor==='turkce';
+    const num=isT?++tIdx:++iIdx;
+    const completed=state.completedRooms[lesson.id];
+    const prog=state.roomProgress[lesson.id]||0;
+    const pct=completed?100:Math.round(prog/lesson.steps.length*100);
+    // Lock: first of each floor always unlocked, rest need previous completed
+    const prevLesson=lessons.slice(0,li).reverse().find(l=>l.floor===lesson.floor);
+    const locked=prevLesson&&!state.completedRooms[prevLesson.id];
+    const card=document.createElement('div');
+    card.className=`room-card ${isT?'turkce':'ingilizce'}-room${completed?' completed':''}${locked?' locked':''}`;
+    card.innerHTML=`
+      <div class="room-num">${completed?'&#10003;':num}</div>
+      <div class="room-info"><h3>${lesson.title}</h3><div class="room-sub">${lesson.sub}</div></div>
+      ${locked?'<span class="lock-icon">&#128274;</span>':`
+      <div class="room-progress">
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+        <span class="pct">${pct}%</span>
+      </div>`}
+    `;
+    if(!locked)card.onclick=()=>startLesson(lesson.id);
+    (isT?tRooms:iRooms).appendChild(card);
+  });
+}
+
+// ======== LESSON ENGINE ========
+let activeLessonId=null,activeStep=0;
+
+function startLesson(id){
+  activeLessonId=id;
+  const lesson=lessons.find(l=>l.id===id);
+  activeStep=state.roomProgress[id]||0;
+  if(activeStep>=lesson.steps.length)activeStep=0;
+  checkStreak();
+  document.getElementById('home-screen').style.display='none';
+  document.getElementById('lesson-screen').style.display='block';
+  renderStepDots(lesson);
+  renderStep(lesson);
+  window.scrollTo(0,0);
+}
+
+function renderStepDots(lesson){
+  const dots=document.getElementById('step-dots');
+  dots.innerHTML='';
+  lesson.steps.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='step-dot'+(i<activeStep?' done':'')+(i===activeStep?' active':'');
+    dots.appendChild(d);
+  });
+  document.getElementById('lesson-xp').textContent='⭐ '+state.xp;
+}
+
+function renderStep(lesson){
+  const step=lesson.steps[activeStep];
+  const body=document.getElementById('lesson-body');
+  const tagLabels={teach:'Ogreniyorum',practice:'Alistirma',challenge:'Meydan Okuma'};
+  const tagClass=step.tag;
+
+  let html=`<div class="step-container">`;
+  html+=`<div class="step-tag ${tagClass}">${tagLabels[tagClass]||tagClass} — Adim ${activeStep+1}/${lesson.steps.length}</div>`;
+  html+=`<div class="step-title">${step.title}</div>`;
+  html+=`<div class="teach-content">${step.content}</div>`;
+
+  if(step.exercise){
+    const ex=step.exercise;
+    html+=`<div class="exercise-area">
+      <div class="ex-header"><div class="ex-icon">&#9997;</div><h4>Simdi Sen Dene!</h4></div>
+      <div class="ex-question">${ex.q.replace(/\n/g,'<br>')}</div>
+      ${ex.hint?`<div class="ex-hint">&#128161; Ipucu: ${ex.hint}</div>`:''}
+      <textarea id="student-answer" placeholder="Cevabini buraya yaz..."></textarea>
+      <button class="check-btn" id="check-btn" onclick="checkAnswer()">Cevabimi Kontrol Et</button>
+      <div class="feedback-area" id="feedback-area">
+        <div class="feedback-box neutral" id="feedback-box">
+          <div class="fb-title">&#128218; Ornek Cevap</div>
+          <div class="fb-body" id="feedback-body"></div>
+        </div>
+      </div>
+      <div class="xp-earned" id="xp-earned">&#11088; +15 XP kazandin!</div>
+      <button class="continue-btn" id="continue-btn" onclick="nextStep()">
+        ${activeStep<lesson.steps.length-1?'Sonraki Adim &#8594;':'Odayi Tamamla &#127942;'}
+      </button>
+    </div>`;
+  }
+  html+=`</div>`;
+  body.innerHTML=html;
+  renderStepDots(lesson);
+}
+
+function checkAnswer(){
+  const lesson=lessons.find(l=>l.id===activeLessonId);
+  const step=lesson.steps[activeStep];
+  const textarea=document.getElementById('student-answer');
+  if(!textarea.value.trim()){textarea.style.borderColor='var(--turkce)';return;}
+
+  textarea.style.borderColor='var(--green)';
+  document.getElementById('check-btn').disabled=true;
+  document.getElementById('feedback-body').innerHTML=step.exercise.answer.replace(/\n/g,'<br>');
+  document.getElementById('feedback-area').classList.add('show');
+  document.getElementById('xp-earned').classList.add('show');
+  document.getElementById('continue-btn').classList.add('show');
+  addXP(15);
+}
+
+function nextStep(){
+  const lesson=lessons.find(l=>l.id===activeLessonId);
+  activeStep++;
+  if(!state.roomProgress[activeLessonId]||activeStep>state.roomProgress[activeLessonId]){
+    state.roomProgress[activeLessonId]=activeStep;save();
+  }
+  if(activeStep>=lesson.steps.length){
+    completeRoom(lesson);
+  } else {
+    renderStep(lesson);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+function completeRoom(lesson){
+  state.completedRooms[lesson.id]=true;
+  state.roomProgress[lesson.id]=lesson.steps.length;
+  addXP(50);save();
+
+  document.getElementById('celeb-title').textContent=lesson.title+' Tamamlandi!';
+  document.getElementById('celeb-sub').textContent='Tum adimlari basariyla tamamladin.';
+  document.getElementById('celeb-xp').textContent='+50 XP Bonus!';
+  document.getElementById('celebration').classList.add('show');
+  launchConfetti();
+}
+
+function closeCeleb(){
+  document.getElementById('celebration').classList.remove('show');
+  goHome();
+}
+
+function goHome(){
+  document.getElementById('lesson-screen').style.display='none';
+  document.getElementById('home-screen').style.display='block';
+  renderHome();updateTopBar();
+  window.scrollTo(0,0);
+}
+
+function launchConfetti(){
+  const c=document.createElement('div');c.className='confetti-container';document.body.appendChild(c);
+  const cols=['#E05A5A','#3BAFA6','#9B72CF','#F0B429','#E8729A','#5B9FD6','#4CAF7D','#D4A853'];
+  for(let i=0;i<50;i++){
+    const p=document.createElement('div');p.className='confetti-piece';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDelay=Math.random()*2+'s';
+    p.style.animationDuration=(2+Math.random()*2)+'s';
+    p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.borderRadius=Math.random()>.5?'50%':'2px';
+    p.style.width=(6+Math.random()*8)+'px';p.style.height=(6+Math.random()*8)+'px';
+    c.appendChild(p);
+  }
+  setTimeout(()=>c.remove(),4000);
+}
+
+// ======== INIT ========
+renderHome();updateTopBar();checkStreak();
+</script>
+</body>
+</html>
